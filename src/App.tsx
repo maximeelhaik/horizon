@@ -7,6 +7,7 @@ import { Layout } from './components/layout/Layout';
 import { HomePage } from './pages/HomePage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
+import { ProjectUploadPage } from './pages/ProjectUploadPage';
 
 /**
  * Animated Routes Wrapper
@@ -20,6 +21,7 @@ const AnimatedRoutes = () => {
         <Route path="/" element={<HomePage />} />
         <Route path="/projets" element={<ProjectsPage />} />
         <Route path="/projets/:slug" element={<ProjectDetailPage />} />
+        <Route path="/admin" element={<ProjectUploadPage />} />
       </Routes>
     </AnimatePresence>
   );
