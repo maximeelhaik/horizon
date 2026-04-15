@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  /* 
+   * GRAPHIC CHARTER 
+   * These values must be kept in sync with src/config/graphic-config.ts
+   */
+
+  /* Brand Colors */
+  --color-white: #FFFFFF;
+  --color-black: #0A0A0A;
+  --color-gray-100: #F5F5F5;
+  --color-gray-200: #E7E7E7;
+  --color-gray-300: #999999;
+  --color-gray-800: #1A1A1A;
+  --color-accent: #dad0beff; /* Warm stone/linen accent */
+  --color-text-secondary: #988d77ff; /* Muted version of accent for secondary text */
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "Fragment Mono", monospace;
+  
+  /* Spacing & Utilities */
+  --spacing-container: clamp(1rem, 5vw, 4rem);
+}
+
+@layer base {
+  :root {
+    --bg-main: var(--color-white);
+    --text-main: var(--color-black);
+  }
+
+  body {
+    @apply antialiased text-black bg-white;
+    font-size: clamp(0.9rem, 1vw + 0.5rem, 1.125rem);
+    line-height: 1.5;
+  }
+
+  p {
+    @apply font-light;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-sans font-bold leading-[0.9] tracking-[-0.04em];
+    text-wrap: balance;
+  }
+
+  /* Custom selection color */
+  ::selection {
+    @apply bg-accent text-black;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-16 md:py-24 px-container;
+  }
+
+  .interactive-target {
+    @apply min-h-[44px] min-w-[44px] flex items-center justify-center;
+  }
+
+  .btn-minimal {
+    @apply px-8 py-3 bg-black text-white rounded-full transition-all 
+           hover:bg-gray-800 active:scale-95 disabled:opacity-50
+           font-sans font-semibold text-sm uppercase tracking-wide;
+  }
+
+  /* Snap scrolling for lists on mobile */
+  .snap-x-container {
+    @apply overflow-x-auto snap-x snap-mandatory scrollbar-hide;
+  }
+  
+  /* Grain texture overlay */
+  .grain {
+    position: relative;
+  }
+  
+  .grain::after {
+    content: "";
+    position: fixed;
+    top: -150%;
+    left: -150%;
+    width: 300%;
+    height: 300%;
+    background-image: url("https://grains.y78.design/noise.png");
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 9999;
+    animation: noise 0.2s infinite;
+  }
+
+  @keyframes noise {
+    0% { transform: translate(0,0) }
+    10% { transform: translate(-5%,-5%) }
+    20% { transform: translate(-10%,5%) }
+    30% { transform: translate(5%,-10%) }
+    40% { transform: translate(-5%,15%) }
+    50% { transform: translate(-10%,5%) }
+    60% { transform: translate(15%,0) }
+    70% { transform: translate(0,10%) }
+    80% { transform: translate(-15%,0) }
+    90% { transform: translate(10%,5%) }
+    100% { transform: translate(5%,0) }
+  }
+}
+
+/* Scrollbar hide utility */
+@utility scrollbar-hide {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Bottom Diffraction Blur Effect */
+.bottom-blur-overlay {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  z-index: 1000;
+  pointer-events: none;
+  
+  /* Progressive Blur */
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  
+  /* Fade out at top */
+  mask-image: linear-gradient(to top, black 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, black 0%, transparent 100%);
+  
+  /* Diffraction Tint (Subtle Cyan/Magenta glow) */
+  background: radial-gradient(
+    circle at 50% 100%, 
+    rgba(0, 255, 255, 0.03) 0%, 
+    rgba(255, 0, 255, 0.01) 50%, 
+    transparent 100%
+  );
+}
+
+/* Subtle grain texture */
+.bottom-blur-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("https://grains.y78.design/noise.png");
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+}
